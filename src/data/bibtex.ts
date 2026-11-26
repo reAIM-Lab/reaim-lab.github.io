@@ -51,10 +51,22 @@ export const bibtex: Record<string, string> = {
   url={https://openreview.net/forum?id=ZumBSRsRbE}
 }`,
 
-	kobayashi2025mind: String.raw`@article{kobayashi2025mind,
-  title={Mind the data gap: Missingness Still Shapes Large Language Model Prognoses},
+	jeanselme2026draft: String.raw`@article{jeanselme2026draft,
+  title={AI-Generated Draft Response Tool, Message Turnaround Time, and After-Hours Replies Among Health Care Professionals},
+  author={Jeanselme, Vincent and Austin, Catherine and Han, Jungmi and Lewis, Rachel A. and Hruby, Gregory W. and Natarajan, Karthik and Joshi, Shalmali},
+  journal={JAMA Network Open},
+  volume={9},
+  number={10},
+  pages={e2641364},
+  year={2026},
+  doi={10.1001/jamanetworkopen.2026.41364},
+  url={https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2856029}
+}`,
+
+	kobayashi2025mind: String.raw`@inproceedings{kobayashi2025mind,
+  title={Mind the data gap: Missingness still shapes large language model prognoses},
   author={Kobayashi, Yuta and Jeanselme, Vincent and Joshi, Shalmali},
-  journal={arXiv preprint arXiv:2512.00479},
+  booktitle={Machine Learning for Health 2025},
   year={2025}
 }`,
 

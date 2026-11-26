@@ -25,6 +25,8 @@ const navLinks = [
 	{ href: "/group", label: "Group" },
 	{ href: "/join", label: "Join Us!" }
 ];
+const mobileNavLinks = [{ href: "/", label: "Home" }, ...navLinks];
+const currentPageLabel = mobileNavLinks.find((link) => link.href === currentPath)?.label || title || "Menu";
 ---
 
 <!doctype html>
@@ -101,42 +103,53 @@ const navLinks = [
 					)
 				}
 
-				<button
-					type="button"
-					id="menu-btn"
-					class="focus-visible:ring-reaim-blue relative block rounded-sm focus:outline-none focus-visible:ring-2 lg:hidden"
-					aria-label="Toggle Navigation Menu"
-					aria-expanded="false"
-					aria-controls="mobile-menu"
-				>
-					<span class="block space-y-2">
-						<span
-							id="line1"
-							class="block h-0.5 w-8 origin-center bg-gray-600 transition-transform duration-300"
-						></span>
-						<span id="line2" class="block h-0.5 w-8 bg-gray-600 transition-opacity duration-300"
-						></span>
-						<span
-							id="line3"
-							class="block h-0.5 w-8 origin-center bg-gray-600 transition-transform duration-300"
-						></span>
-					</span>
-				</button>
+				<div id="mobile-navigation" class="relative lg:hidden">
+					<button
+						type="button"
+						id="menu-btn"
+						class="text-reaim-dark hover:text-reaim-blue focus-visible:ring-reaim-blue inline-flex min-h-11 items-center gap-2 rounded-sm text-base font-medium transition-colors focus:outline-none focus-visible:ring-2 [&[aria-expanded=true]_svg]:rotate-180"
+						aria-label={`Navigation: ${currentPageLabel}`}
+						aria-expanded="false"
+						aria-controls="mobile-menu"
+					>
+						{currentPageLabel}
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="size-3.5 transition-transform duration-200 motion-reduce:transition-none"
+							aria-hidden="true"
+						>
+							<path d="m6 9 6 6 6-6" />
+						</svg>
+					</button>
+					<ul
+						id="mobile-menu"
+						hidden
+						class="mobile-menu text-reaim-dark absolute top-full right-0 mt-2 w-60 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-xl border border-gray-200/80 p-2 text-right shadow-lg"
+					>
+						{
+							mobileNavLinks.map((link) => (
+								<li>
+									<a
+										href={link.href}
+										aria-current={currentPath === link.href ? "page" : undefined}
+										class:list={[
+											"hover:text-reaim-blue focus-visible:ring-reaim-blue flex min-h-11 items-center justify-end rounded-lg px-3 text-base font-medium transition-colors hover:bg-blue-50/80 aria-[current=page]:font-bold focus:outline-none focus-visible:ring-2",
+											{ "text-reaim-blue": link.href === "/join" }
+										]}
+									>
+										{link.label}
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</div>
 			</nav>
-		</div>
-
-		<div
-			id="mobile-menu"
-			class="fixed inset-0 z-40 flex translate-x-full items-center justify-center bg-white/95 backdrop-blur-xl transition-transform duration-300 lg:hidden"
-		>
-			<div class="flex flex-col items-start space-y-8 text-xl font-bold text-gray-800">
-				<a href="/shalmalijoshi" class="hover:text-reaim-blue transition-colors">Shalmali Joshi</a>
-				<a href="/research" class="hover:text-reaim-blue transition-colors">Research</a>
-				<a href="/publications" class="hover:text-reaim-blue transition-colors">Publications</a>
-				<a href="/teaching" class="hover:text-reaim-blue transition-colors">Teaching</a>
-				<a href="/group" class="hover:text-reaim-blue transition-colors">Group</a>
-				<a href="/join" class="text-reaim-blue transition-colors hover:underline">Join Us!</a>
-			</div>
 		</div>
 
 		<main
@@ -197,38 +210,43 @@ const navLinks = [
 		<script>
 			const btn = document.getElementById("menu-btn");
 			const menu = document.getElementById("mobile-menu");
-			const line1 = document.getElementById("line1");
-			const line2 = document.getElementById("line2");
-			const line3 = document.getElementById("line3");
-			let isMenuOpen = false;
+			const mobileNavigation = document.getElementById("mobile-navigation");
 
-			function toggleMenu() {
-				if (!menu || !line1 || !line2 || !line3) return;
-				isMenuOpen = !isMenuOpen;
+			if (btn && menu && mobileNavigation) {
+				const setMenuOpen = (open: boolean) => {
+					menu.hidden = !open;
+					btn.setAttribute("aria-expanded", String(open));
+				};
 
-				if (btn) btn.setAttribute("aria-expanded", isMenuOpen.toString());
-
-				if (isMenuOpen) {
-					menu.classList.remove("translate-x-full");
-					document.body.style.overflow = "hidden";
-					line1.classList.add("rotate-45", "translate-y-2.5");
-					line2.classList.add("opacity-0");
-					line3.classList.add("-rotate-45", "-translate-y-2.5");
-				} else {
-					menu.classList.add("translate-x-full");
-					document.body.style.overflow = "";
-					line1.classList.remove("rotate-45", "translate-y-2.5");
-					line2.classList.remove("opacity-0");
-					line3.classList.remove("-rotate-45", "-translate-y-2.5");
-				}
-			}
-
-			if (btn) btn.addEventListener("click", toggleMenu);
-			if (menu) {
+				btn.addEventListener("click", () => setMenuOpen(menu.hidden));
 				menu.querySelectorAll("a").forEach((link) => {
-					link.addEventListener("click", () => {
-						if (isMenuOpen) toggleMenu();
-					});
+					link.addEventListener("click", () => setMenuOpen(false));
+				});
+				document.addEventListener("keydown", (event) => {
+					if (event.key === "Escape" && !menu.hidden) {
+						setMenuOpen(false);
+						btn.focus();
+						event.preventDefault();
+					}
+				});
+				document.addEventListener("click", (event) => {
+					if (event.target instanceof Node && !mobileNavigation.contains(event.target)) {
+						setMenuOpen(false);
+					}
+				});
+				mobileNavigation.addEventListener("focusout", (event) => {
+					if (!(event.relatedTarget instanceof Node) || !mobileNavigation.contains(event.relatedTarget)) {
+						setMenuOpen(false);
+					}
+				});
+				window.matchMedia("(min-width: 64rem)").addEventListener("change", (event) => {
+					if (event.matches) {
+						const restoreFocus = mobileNavigation.contains(document.activeElement);
+						setMenuOpen(false);
+						if (restoreFocus) {
+							document.querySelector<HTMLElement>("#site-nav > a")?.focus({ preventScroll: true });
+						}
+					}
 				});
 			}
 

@@ -77,6 +77,18 @@
     "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2602.00541" }]
   },
   {
+    "title": "AI-Generated Draft Response Tool, Message Turnaround Time, and After-Hours Replies Among Health Care Professionals",
+    "bibkey": "jeanselme2026draft",
+    "authors": "Vincent Jeanselme, Catherine Austin, Jungmi Han, Rachel A. Lewis, Gregory W. Hruby, Karthik Natarajan, Shalmali Joshi",
+    "venue": "JAMA Network Open",
+    "type": "journal",
+    "year": 2026,
+    "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2856029",
+    "links": [
+      { "label": "Publisher", "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2856029" }
+    ]
+  },
+  {
     "title": "FoMoH: A clinically meaningful foundation model evaluation for structured electronic health records",
     "bibkey": "jeanselme2026fomohclinicallymeaningfulfoundation",
     "authors": "Vincent Jeanselme*, Zilin Jing*, Aparajita Kashyap*, Chao Pang*, Florent Pollet*, Young Sang Choi**, Xinzhuo Jiang**, Yuta Kobayashi**, Yanwei Li**, Sara Matijevic**, Karthik Natarajan, Shalmali Joshi",
@@ -94,11 +106,12 @@
     "title": "Mind the data gap: Missingness Still Shapes Large Language Model Prognoses",
     "bibkey": "kobayashi2025mind",
     "authors": "Yuta Kobayashi, Vincent Jeanselme, Shalmali Joshi",
-    "venue": "arXiv preprint",
+    "venue": "Machine Learning for Health (ML4H) Findings",
     "year": 2025,
-    "url": "https://arxiv.org/abs/2512.00479",
-    "type": "preprint",
+    "note": "Poster",
+    "url": "https://openreview.net/forum?id=vQyS40CFvW",
     "links": [
+      { "label": "OpenReview", "url": "https://openreview.net/forum?id=vQyS40CFvW" },
       { "label": "arXiv", "url": "https://arxiv.org/abs/2512.00479" },
       { "label": "Code", "url": "https://github.com/reAIM-Lab/EHR-missingness" }
     ]
@@ -108,6 +121,7 @@
     "bibkey": "agrawal2025evaluation",
     "authors": "Monica Agrawal, Irene Y Chen, Freya Gulamali, Shalmali Joshi",
     "venue": "npj Digital Medicine",
+    "type": "journal",
     "year": 2025,
     "url": "https://www.nature.com/articles/s41746-025-01963-x",
     "links": [{ "label": "Publisher", "url": "https://www.nature.com/articles/s41746-025-01963-x" }]
@@ -131,6 +145,7 @@
     "bibkey": "joshi2025ai",
     "authors": "Shalmali Joshi, Iñigo Urteaga, Wouter A. C. van Amsterdam, George Hripcsak, Pierre Elias, Benjamin Recht, Noémie Elhadad, James Fackler, Mark P Sendak, Jenna Wiens, Kaivalya Deshpande, Yoav Wald, Madaline Fiterau, Zachary Lipton, Daniel Malinsky, Madhur Nayan, Hongseok Namkoong, Soojin Park, Julia E. Vogt, Rajesh Ranganath",
     "venue": "Journal of the American Medical Informatics Association (JAMIA)",
+    "type": "journal",
     "year": 2024,
     "note": "",
     "url": "https://academic.oup.com/jamia/article/32/3/589/7945189",
@@ -172,6 +187,7 @@
     "bibkey": "joshi2024rise",
     "authors": "Shalmali Joshi and Jason E Liebowitz",
     "venue": "Rheumatology",
+    "type": "journal",
     "year": 2024,
     "url": "https://academic.oup.com/rheumatology/article/63/9/2319/7665716",
     "links": [
@@ -183,6 +199,7 @@
     "bibkey": "finnerty2024prevalence",
     "authors": "Molly T. Finnerty, Atif Khan, Kai You, Rui Wang, Gyojeong Gu, Deborah Layman, Qingxian Chen, Noémie Elhadad, Shalmali Joshi, Paul S. Appelbaum, Todd Lencz, Sander Markx, Steven A. Kushner and Andrey Rzhetsky",
     "venue": "Schizophrenia",
+    "type": "journal",
     "year": 2024,
     "url": "https://www.nature.com/articles/s41537-024-00490-0",
     "links": [
@@ -204,6 +221,7 @@
     "bibkey": "mccradden2023normative",
     "authors": "Melissa D. McCradden, Shalmali Joshi, James A. Anderson, and Alex John London",
     "venue": "Patterns",
+    "type": "journal",
     "year": 2023,
     "url": "https://www.cell.com/patterns/fulltext/S2666-3899(23)00248-9",
     "links": [

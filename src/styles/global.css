@@ -15,13 +15,24 @@
   }
 }
 
-/* The off-canvas mobile menu (fixed inset-0 + translate-x-full) parks just off
-   the right edge and would otherwise create a horizontal scroll gutter. Clip it
-   below `lg`, where that menu exists and the sticky course sidebar (lg only)
-   does not — so desktop `position: sticky` is unaffected. */
-@media (max-width: 1023px) {
-  html {
-    overflow-x: hidden;
+.mobile-menu {
+  max-height: calc(100svh - 8rem);
+  background-color: white;
+}
+
+@supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+  .mobile-menu {
+    background-color: rgb(255 255 255 / 0.9);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .mobile-menu {
+    background-color: white;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -146,6 +157,13 @@ html.smooth-scroll {
     0 4px 6px -4px rgb(15 23 42 / 0.05);
   padding-top: 0.85rem;
   padding-bottom: 0.85rem;
+}
+
+/* Let the open dropdown blur the page, not stop at the header's backdrop root. */
+#site-header.is-scrolled #site-nav:has(#menu-btn[aria-expanded="true"]) {
+  background-color: white;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* Course-page section nav parked in the left margin, outside (left of) the

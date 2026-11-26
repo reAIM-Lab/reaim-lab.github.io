@@ -12,6 +12,7 @@ interface Props {
 		authorNote?: string;
 		venue: string;
 		year: number;
+		type?: "preprint" | "journal";
 		note?: string;
 		noteBreak?: boolean;
 		award?: { label: string; url: string };
@@ -83,7 +84,7 @@ const pillClass =
 
 	<div class="text-base text-gray-500 italic md:text-base">
 		{pub.venue}
-		{pub.year}
+		{pub.type !== "journal" && pub.year}
 		{
 			pub.note &&
 				(pub.noteBreak ? <span class="block">{pub.note}</span> : <span> • {pub.note}</span>)

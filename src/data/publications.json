@@ -89,6 +89,29 @@
     ]
   },
   {
+    "title": "Schizophrenia risk prediction following antecedent psychosis using deep learning",
+    "bibkey": "kashyap2026schizophrenia",
+    "authors": "Aparajita Kashyap, Noémie Elhadad, COPPER Working Group, Steven A. Kushner, Shalmali Joshi",
+    "authorNote": "Steven A. Kushner and Shalmali Joshi jointly supervised this work.",
+    "venue": "Schizophrenia",
+    "type": "journal",
+    "year": 2026,
+    "url": "https://www.nature.com/articles/s41537-026-00828-w",
+    "links": [
+      { "label": "Publisher", "url": "https://www.nature.com/articles/s41537-026-00828-w" }
+    ]
+  },
+  {
+    "title": "Evaluation of Active Feature Acquisition Policies with Tabular Foundation Models",
+    "bibkey": "kobayashi2026evaluation",
+    "authors": "Yuta Kobayashi, Divyam Madaan, Shalmali Joshi",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.07406",
+    "type": "preprint",
+    "links": [{ "label": "arXiv", "url": "https://arxiv.org/abs/2610.07406" }]
+  },
+  {
     "title": "FoMoH: A clinically meaningful foundation model evaluation for structured electronic health records",
     "bibkey": "jeanselme2026fomohclinicallymeaningfulfoundation",
     "authors": "Vincent Jeanselme*, Zilin Jing*, Aparajita Kashyap*, Chao Pang*, Florent Pollet*, Young Sang Choi**, Xinzhuo Jiang**, Yuta Kobayashi**, Yanwei Li**, Sara Matijevic**, Karthik Natarajan, Shalmali Joshi",

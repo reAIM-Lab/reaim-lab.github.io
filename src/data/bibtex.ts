@@ -51,6 +51,22 @@ export const bibtex: Record<string, string> = {
   url={https://openreview.net/forum?id=ZumBSRsRbE}
 }`,
 
+	kobayashi2026evaluation: String.raw`@article{kobayashi2026evaluation,
+  title={Evaluation of Active Feature Acquisition Policies with Tabular Foundation Models},
+  author={Kobayashi, Yuta and Madaan, Divyam and Joshi, Shalmali},
+  journal={arXiv preprint arXiv:2610.07406},
+  year={2026}
+}`,
+
+	kashyap2026schizophrenia: String.raw`@article{kashyap2026schizophrenia,
+  title={Schizophrenia risk prediction following antecedent psychosis using deep learning},
+  author={Kashyap, Aparajita and Elhadad, No{\'e}mie and {COPPER Working Group} and Kushner, Steven A and Joshi, Shalmali},
+  journal={Schizophrenia},
+  year={2026},
+  doi={10.1038/s41537-026-00828-w},
+  publisher={Nature Publishing Group UK London}
+}`,
+
 	jeanselme2026draft: String.raw`@article{jeanselme2026draft,
   title={AI-Generated Draft Response Tool, Message Turnaround Time, and After-Hours Replies Among Health Care Professionals},
   author={Jeanselme, Vincent and Austin, Catherine and Han, Jungmi and Lewis, Rachel A. and Hruby, Gregory W. and Natarajan, Karthik and Joshi, Shalmali},
